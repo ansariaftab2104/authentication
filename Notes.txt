@@ -1,0 +1,40 @@
+User server ko request send karta hain or server jwt token return karta hain.
+
+*) Installation ->
+npm init 
+npm i express 
+npm i mongoose 
+npm i jwtwebtoken
+npm i nodemon
+
+*) 
+1. Create src folder
+2. Create app folder in src folder 
+3. create app.js file inside app folder
+4. create server.js file inside app folder
+
+*) package.js ->
+"main": "src/server.js",
+"dev": "nodemon ./src/server.js"
+"type": "module",
+
+Terminal wapis refresh karo.
+
+*)
+#) app.js -> code -
+import express from "express"
+const app = express();
+
+export default app;
+
+#) server.js -> code -
+import app from "./app/app.js"
+
+app.get("/api", (req, res)=>{
+    res.send("Server is running...")
+})
+
+app.listen(3000, ()=>{
+    console.log("Server is running on port 3000")
+})
+
