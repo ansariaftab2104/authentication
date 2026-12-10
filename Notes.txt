@@ -6,6 +6,7 @@ npm i express
 npm i mongoose 
 npm i jwtwebtoken
 npm i nodemon
+npm i dotenv
 
 *) 
 1. Create src folder
@@ -20,7 +21,7 @@ npm i nodemon
 
 Terminal wapis refresh karo.
 
-*)
+*) Generating Token for user -> 
 #) app.js -> code -
 // 1.
 import express from "express";
@@ -82,3 +83,39 @@ app.listen(3000, ()=>{
     console.log("Server is running on port 3000")
 })
 
+--------------------------------------------------------------------------------------
+*) Connecting with databse -> 
+1. Create .env file on Folder, sabse bahar banegi file.
+.env code -> code -
+MONGO_URI=mongodb+srv://ansariaftab2104_db_user:0oFVpjZca5D5XfZT@cohort3.9xb4bvz.mongodb.net/
+
+2. Create congif folder
+3. Create database.js file inside config folder 
+
+#) database.js -> 
+code -
+
+// 1.
+import mongoose from "mongoose";
+
+// 2.
+import dotenv from "dotenv";
+
+// 3.
+dotenv.config();
+
+// 4.
+export async function connectDB() {
+  await mongoose.connect(process.env.MONGO_URI);
+  console.log("MongoDb connected successfully.");
+}
+
+#) server.js -> code -
+
+// 6.
+import dns from "dns"
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
+// 7.
+import { connectDB } from "./config/database.js"
+await connectDB()
