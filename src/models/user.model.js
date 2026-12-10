@@ -1,16 +1,14 @@
-// Creating model and schema ->
-
-// 1. 
+// 1.
 import mongoose from "mongoose";
 
-// 2.
+//2.
 const userSchema = new mongoose.Schema({
   name: {
-    required: true,
+    require: true,
     type: String,
   },
   email: {
-    required: true,
+    require: true,
     type: String,
   },
   password: {
@@ -19,6 +17,8 @@ const userSchema = new mongoose.Schema({
   },
 });
 
+// 3.
+const userModel = mongoose.model("user", userSchema);
 
-// 3. model for userSchema ->
-const model = mongoose.model("users", userSchema)
+// 4.
+export default userModel;
