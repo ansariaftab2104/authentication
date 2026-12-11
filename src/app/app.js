@@ -6,7 +6,7 @@ const app = express();
 
 app.use(express.json());
 
-// 5.
+// 1.
 import userModel from '../models/user.model.js'
 
 app.get("/api", (req, res)  => {
@@ -18,12 +18,14 @@ app.get("/api", (req, res)  => {
 app.post("/api/auth/register", async (req, res) => {
   const { name, email, password } = req.body;
 
-  // 6. 
+  // 2. 
     const createUser = await userModel.create({
         name, email, password, 
     })
 
   const token = jwt.sign(
+
+    // 3.
     {
       id: createUser._id
     },
@@ -32,6 +34,7 @@ app.post("/api/auth/register", async (req, res) => {
   res.status(200).json({
     message: "user created successfully",
     data: {
+        // 4.
       user: {
         name,
         email,
